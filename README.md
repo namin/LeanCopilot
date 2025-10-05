@@ -86,6 +86,36 @@ https://github.com/lean-dojo/LeanCopilot/assets/114432581/ee0f56f8-849e-4099-928
 * [Git LFS](https://git-lfs.com/)
 * Optional (recommended if you have a [CUDA-enabled GPU](https://developer.nvidia.com/cuda-gpus)): CUDA and [cuDNN](https://developer.nvidia.com/cudnn)
 * Required for building Lean Copilot itself (rather than a downstream package): CMake >= 3.7 and a C++17 compatible compiler
+=======
+Lean Copilot allows large language models (LLMs) to be used natively in Lean for proof automation, e.g., suggesting tactics/premises and searching for proofs. You can use our built-in models from [LeanDojo](https://leandojo.org/) or bring your own models that run either locally (w/ or w/o GPUs) or on the cloud.
+
+<https://github.com/lean-dojo/LeanCopilot/assets/114432581/ee0f56f8-849e-4099-9284-d8092cbd22a3>
+
+## Table of Contents
+
+1. [Requirements](#requirements)  
+1. [Using Lean Copilot in Your Project](#using-lean-copilot-in-your-project)
+   1. [Adding Lean Copilot as a Dependency](#adding-lean-copilot-as-a-dependency)
+   1. [Getting Started with Lean Copilot](#getting-started-with-lean-copilot)
+      1. [Tactic Suggestion](#tactic-suggestion)
+      1. [Proof Search](#proof-search)
+      1. [Premise Selection](#premise-selection)
+1. [Advanced Usage](#advanced-usage)
+   1. [Tactic APIs](#tactic-apis)
+   1. [Model APIs](#model-apis)
+   1. [Bring Your Own Model](#bring-your-own-model)
+1. [Caveats](#caveats)
+1. [Getting in Touch](#getting-in-touch)
+1. [Acknowledgements](#acknowledgements)
+1. [Citation](#citation)
+
+## Requirements
+
+* Supported platforms: Linux, macOS, Windows and [Windows WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+* [Git LFS](https://git-lfs.com/).
+* Optional (recommended if you have a [CUDA-enabled GPU](https://developer.nvidia.com/cuda-gpus)): CUDA and [cuDNN](https://developer.nvidia.com/cudnn).
+* Required for building Lean Copilot itself (rather than a downstream package): CMake >= 3.7 and a C++17 compatible compiler.
+>>>>>>> main
 
 ## Using Lean Copilot in Your Project
 
@@ -116,7 +146,11 @@ moreLinkArgs = ["-L./.lake/packages/LeanCopilot/.lake/build/lib", "-lctranslate2
 require LeanCopilot from git "https://github.com/lean-dojo/LeanCopilot.git" @ "LEAN_COPILOT_VERSION"
 ```
 
+<<<<<<< HEAD
 For stable Lean versions (e.g., `v4.16.0`), set `LEAN_COPILOT_VERSION` to be that version. For the latest unstable Lean versions (e.g., `v4.17.0-rc1`), set `LEAN_COPILOT_VERSION` to `main`. In either case, make sure the version is compatible with other dependencies such as mathlib. If your project uses lakefile.toml instead of lakefile.lean, it should include:
+=======
+For stable Lean versions (e.g., `v4.23.0`), set `LEAN_COPILOT_VERSION` to be that version. For the latest unstable Lean versions (e.g., `v4.24.0-rc1`), set `LEAN_COPILOT_VERSION` to `main`. In either case, make sure the version is compatible with other dependencies such as mathlib. If your project uses lakefile.toml instead of lakefile.lean, it should include:
+>>>>>>> main
 
 ```toml
 [[require]]
@@ -125,15 +159,27 @@ git = "https://github.com/lean-dojo/LeanCopilot.git"
 rev = "LEAN_COPILOT_VERSION"
 ```
 
+<<<<<<< HEAD
 3. Run `lake update LeanCopilot`.
 4. Run `lake exe LeanCopilot/download` to download the built-in models from Hugging Face to `~/.cache/lean_copilot/`. *Alternatively*, you can download the models from Hugging Face manually from
+=======
+3. If you are using native Windows, add `<path_to_your_project>/.lake/packages/LeanCopilot/.lake/build/lib` to your `Path` variable in Advanced System Settings > Environment Variables... > System variables. 
+
+4. Run `lake update LeanCopilot`.
+
+5. Run `lake exe LeanCopilot/download` to download the built-in models from Hugging Face to `~/.cache/lean_copilot/`. *Alternatively*, you can download the models from Hugging Face manually from
+>>>>>>> main
 
 * [ct2-leandojo-lean4-tacgen-byt5-small](https://huggingface.co/kaiyuy/ct2-leandojo-lean4-tacgen-byt5-small)
 * [ct2-leandojo-lean4-retriever-byt5-small](https://huggingface.co/kaiyuy/ct2-leandojo-lean4-retriever-byt5-small)
 * [premise-embeddings-leandojo-lean4-retriever-byt5-small](https://huggingface.co/kaiyuy/premise-embeddings-leandojo-lean4-retriever-byt5-small)
 * [ct2-byt5-small](https://huggingface.co/kaiyuy/ct2-byt5-small)
 
+<<<<<<< HEAD
 5. Run `lake build`.
+=======
+6. Run `lake build`.
+>>>>>>> main
 
 [Here](https://github.com/yangky11/lean4-example/blob/LeanCopilot-demo) is an example of a Lean package depending on Lean Copilot. If you have problems building the project, our [Dockerfile](./Dockerfile), [build.sh](scripts/build.sh) or [build_example.sh](scripts/build_example.sh) may be helpful.
 
@@ -212,7 +258,11 @@ Similar to generators, we have `NativeEncoder`, `ExternalEncoder`, and `GenericE
 
 ### Bring Your Own Model
 
+<<<<<<< HEAD
 In principle, it is possible to run any model using Lean Copilot through `ExternalGenerator` or `ExternalEncoder` (examples in [ModelAPIs.lean](LeanCopilotTests/ModelAPIs.lean)). To use a model, you need to wrap it properly to expose the APIs in [external_model_api.yaml](./external_model_api.yaml). As an example, we provide a [Python API server](./python) and use it to run a few models, including [llmstep-mathlib4-pythia2.8b](https://huggingface.co/wellecks/llmstep-mathlib4-pythia2.8b).
+=======
+In principle, it is possible to run any model using Lean Copilot through `ExternalGenerator` or `ExternalEncoder` (examples in [ModelAPIs.lean](LeanCopilotTests/ModelAPIs.lean)). To use a model, you need to wrap it properly to expose the APIs in [external_model_api.yaml](./external_model_api.yaml). As an example, we provide a [Python API server](./python) and use it to run a few models.
+>>>>>>> main
 
 ## Caveats
 
@@ -228,27 +278,34 @@ theorem mul_left_comm : ∀ a b c : G, a * (b * c) = b * (a * c)
 
 ## Getting in Touch
 
+<<<<<<< HEAD
 * For general questions and discussions, please use [GitHub Discussions](https://github.com/lean-dojo/LeanCopilot/discussions).
 * To report a potential bug, please open an issue. In the issue, please include your OS information and the exact steps to reproduce the error. The more details you provide, the better we will be able to help you.
 * Feature requests and other suggestions are extremely welcome. Please feel free to start a discussion!
+=======
+* For general questions and discussions, please use [GitHub Discussions](https://github.com/lean-dojo/LeanCopilot/discussions).  
+* To report a potential bug, please open an issue. In the issue, please include your OS information, the exact steps to reproduce the error on **the latest stable version of Lean Copilot**, and complete logs preferrably in debug mode. **Important: If your issue cannot be reproduced easily, it will be unlikely to receive help.**
+* Feature requests and contributions are extremely welcome. Please feel free to start a [discussion](https://github.com/lean-dojo/LeanCopilot/discussions) or open a [pull request](https://github.com/lean-dojo/LeanCopilot/pulls).
+>>>>>>> main
 
 ## Acknowledgements
 
 * We thank Scott Morrison for suggestions on simplifying Lean Copilot's installation and Mac Malone for helping implement it. Both Scott and Mac work for the [Lean FRO](https://lean-fro.org/).
+<<<<<<< HEAD
 * We thank Jannis Limperg for supporting our LLM-generated tactics in Aesop (https://github.com/leanprover-community/aesop/pull/70).
+=======
+* We thank Jannis Limperg for supporting our LLM-generated tactics in Aesop (<https://github.com/leanprover-community/aesop/pull/70>).
+>>>>>>> main
 
 ## Citation
 
 If you find our work useful, please consider citing [our paper](https://arxiv.org/abs/2404.12534):
 
 ```BibTeX
-@misc{song2024largelanguagemodelscopilots,
-      title={Towards Large Language Models as Copilots for Theorem Proving in Lean},
-      author={Peiyang Song and Kaiyu Yang and Anima Anandkumar},
-      year={2024},
-      eprint={2404.12534},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2404.12534},
+@article{song2024lean,
+  title={Lean copilot: Large language models as copilots for theorem proving in lean},
+  author={Song, Peiyang and Yang, Kaiyu and Anandkumar, Anima},
+  journal={arXiv preprint arXiv:2404.12534},
+  year={2024}
 }
 ```

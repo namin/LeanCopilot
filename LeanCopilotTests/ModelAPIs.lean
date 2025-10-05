@@ -131,3 +131,13 @@ def internLM : ExternalGenerator := {
 #eval generate internLM "n : ℕ\n⊢ gcd n n = n"
 
 -/
+
+/-
+def kimina : ExternalGenerator := {
+  name := "kimina"
+  host := "localhost"
+  port := 23337
+}
+
+#eval generate kimina "n : ℕ\n⊢ gcd n n = n"
+-/

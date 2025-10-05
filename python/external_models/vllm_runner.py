@@ -73,11 +73,19 @@ class VLLMTacticGenerator(Generator, Transformer):
 
 if __name__ == "__main__":
     generation_kwargs = {
+<<<<<<< HEAD
         "model": "bytedance-research/BFS-Prover",
         "tensor_parallel_size": 2,
         "temperature": 1.1,
         "max_tokens": 64,
         "top_p": 1,
+=======
+        "model": "AI-MO/Kimina-Prover-Preview-Distill-7B",
+        "tensor_parallel_size": 1,
+        "temperature": 0.6,
+        "max_tokens": 1024,
+        "top_p": 0.9,
+>>>>>>> main
         "length_penalty": 0,
         "n": 8,
         "do_sample": True,
